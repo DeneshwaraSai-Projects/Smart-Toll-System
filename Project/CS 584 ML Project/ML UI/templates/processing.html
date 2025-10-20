@@ -1,0 +1,58 @@
+<!-- This UI code is the progress bar that is shown to the user while the processing of the Image is done to extract 
+ the text in the license plate -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <h1>Processing...</h1>
+        <progress value="0" max="100" id="progress-bar"></progress>
+        <p id="processing-text">Processing your request...</p>
+
+        <script>
+            const progressBar = document.getElementById('progress-bar');
+            const processingText = document.getElementById('processing-text');
+            const taskId = "{{ task_id }}";
+            const tollName = "{{ toll_name }}";
+            const place = "{{ place }}";
+            const vehicleType = "{{ vehicle_type }}";
+
+            // Function to check progress
+            function checkProgress() {
+                fetch(`/check_progress/${taskId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        // Update progress bar
+                        progressBar.value = data.progress;
+                        processingText.innerText = `Processing your request... ${data.progress}%`;
+
+                        // If processing is complete (100%)
+                        if (data.progress >= 100) {
+                            processingText.innerText = 'Processing Complete!';
+                            setTimeout(() => {
+                                // Redirect to the bill page with the detected license number
+                                window.location.href = `/bill?toll_name=${encodeURIComponent(tollName)}&place=${encodeURIComponent(place)}&vehicle_type=${encodeURIComponent(vehicleType)}&license_number=${encodeURIComponent(data.license_plate)}`;
+                            }, 1000);
+                        } else {
+                            // Check progress again after a delay
+                            setTimeout(checkProgress, 1000);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error checking progress:', error);
+                        setTimeout(checkProgress, 2000);  // Retry if there's an error
+                    });
+            }
+
+            // Start checking progress
+            checkProgress();
+        </script>
+    </div>
+</body>
+</html>

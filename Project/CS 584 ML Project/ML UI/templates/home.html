@@ -1,0 +1,20 @@
+<!-- This is the first page that a user views to the home page where the user can access the application -->
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <h1>Welcome to SMART TOLL</h1>
+        <img src="{{ url_for('static', filename='images/toll.jpg') }}" alt="Toll Image">
+        <form action="{{ url_for('form') }}" method="get">
+            <button type="submit">Next</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!--This is a html file which contains the UI to display the bill. The license plate number is sent to this page after the image is 
+passed into the YOLO model and easyOCR--> 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <h1>Your Toll Bill</h1>
+        <p><strong>Toll Name:</strong> {{ toll_name }}</p>
+        <p><strong>Place:</strong> {{ place }}</p>
+        <p><strong>Vehicle Type:</strong> {{ vehicle_type }}</p>
+        <p><strong>License Plate Number:</strong> {{ license_number }}</p>
+        <p><strong>Date:</strong> {{ date }}</p>
+        <p><strong>Time:</strong> {{ time }}</p>
+        <button onclick="window.location.href='/'">Go Home</button>
+    </div>
+</body>
+</html>
